@@ -52,8 +52,12 @@ if(NOT Qt6_FOUND AND WIN32)
     set(_qt_search_roots "")
     foreach(_drive C D E F)
         list(APPEND _qt_search_roots "${_drive}:/Qt")
-        # 自定义安装位置：<盘>:/<任意目录>/Qt（例如 E:/codetool/Qt）
-        file(GLOB _qt_custom_roots LIST_DIRECTORIES true "${_drive}:/*/Qt")
+        # 自定义安装位置：<盘>:/<任意目录...>/Qt
+        # （例如 E:/codetool/Qt、E:/AmberDeveloperTools/Coder/Qt）
+        file(GLOB _qt_custom_roots LIST_DIRECTORIES true
+            "${_drive}:/*/Qt"
+            "${_drive}:/*/*/Qt"
+            "${_drive}:/*/*/*/Qt")
         list(APPEND _qt_search_roots ${_qt_custom_roots})
     endforeach()
     list(APPEND _qt_search_roots "$ENV{USERPROFILE}/Qt")
