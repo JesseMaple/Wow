@@ -9,6 +9,11 @@
 #include <QMainWindow>
 #include <QRect>
 #include <QHBoxLayout>
+#include <QVBoxLayout>
+#include <QScrollArea>
+#include <QString>
+#include <QHash>
+#include <functional>
 
 class Wow : public QMainWindow
     {
@@ -20,11 +25,43 @@ class Wow : public QMainWindow
             QWidget *     centralWidget;
             QHBoxLayout * mainLayout;
 
+            QScrollArea * sidebarScroll;
+            QWidget *     sidebarWidget;
+            QVBoxLayout * sidebarLayout;
+
+            QScrollArea * mainAreaScroll;
+            QWidget *     mainAreaWidget;
+            QVBoxLayout * mainAreaLayout;
+
+            QString currentModule;
+
+            const QHash < QString , std::function < void ( ) > > moduleRenderer = {
+                        {
+                            "clipboard" ,
+                            [&]
+                                {
+                                    renderClipboard ( );
+                                }
+                        } ,
+                    };
+
             void
                 setRect ( );
 
             void
                 setMainLayout ( );
+
+            void
+                setSideArea ( );
+
+            void
+                setMainArea ( );
+
+            void
+                renderModule ( );
+
+            void
+                renderClipboard ( );
 
         public:
             explicit
